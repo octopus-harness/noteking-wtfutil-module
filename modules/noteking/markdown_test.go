@@ -17,11 +17,11 @@ func TestFormatMarkdown(t *testing.T) {
 	got := FormatMarkdown(input)
 
 	checks := []string{
-		"[white::b]Main Title[-::-]",
-		"[cyan::b]Section[-::-]",
-		"[red][ ][] Todo item with [::b]bold[::-] and [yellow]code[-]",
-		"[green][✓][] Done item",
-		"[white]•[-] Bullet [[]bracket]",
+		" [white::b]Main Title[-::-]",
+		" [cyan::b]Section[-::-]",
+		" [red][ ][] Todo item with [::b]bold[::-] and [yellow]code[-]",
+		" [green][✓][] Done item",
+		" [white]•[-] Bullet [[]bracket]",
 	}
 
 	for _, want := range checks {

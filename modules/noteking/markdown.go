@@ -83,5 +83,9 @@ func FormatMarkdown(body string) string {
 		out = append(out, formatInline(line))
 	}
 
+	for i, l := range out {
+		out[i] = " " + l
+	}
+
 	return strings.Join(out, "\n")
 }
