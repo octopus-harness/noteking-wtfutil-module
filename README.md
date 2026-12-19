@@ -3,9 +3,9 @@
 [![Go Version](https://img.shields.io/badge/Go-1.22-00ADD8?logo=go&logoColor=white)](https://go.dev/)
 [![wtfutil](https://img.shields.io/badge/wtfutil-custom%20module-blue)](https://github.com/wtfutil/wtf)
 
-A custom [wtfutil](https://github.com/wtfutil/wtf) terminal dashboard widget that fetches and renders Markdown notes from a [NoteKing](https://github.com/octopus-harness/noteking) instance directly in your terminal.
+A custom [wtfutil](https://github.com/wtfutil/wtf) terminal dashboard widget that fetches and renders Markdown notes or a projects-and-counts overview (including `Standalone`) from a [NoteKing](https://github.com/octopus-harness/noteking) instance directly in your terminal.
 
-Built with a **decoupled, standalone-testable architecture**: the HTTP client, configuration resolution, and Markdown-to-`tview` renderer compile and run unit tests independently of `wtfutil`, while the `//go:build wtfutil` integration layer plugs cleanly into `wtfutil`'s widget lifecycle.
+Built with a **decoupled, standalone-testable architecture**: the HTTP client, configuration resolution, Markdown-to-`tview` renderer, and projects formatter compile and run unit tests independently of `wtfutil`, while the `//go:build wtfutil` integration layer plugs cleanly into `wtfutil`'s widget lifecycle.
 
 ---
 
@@ -22,6 +22,17 @@ Built with a **decoupled, standalone-testable architecture**: the HTTP client, c
 │ • Review open PRs                                        │
 │ • Update changelog                                       │
 └──────────────────────────────────────────────────────────┘
+```
+
+### Projects Mode (`mode: "projects"`)
+
+```text
+┌─ Noteking Projects ──────┐
+│ Standalone  (0)          │
+│ AI          (1)          │
+│ Notes       (1)          │
+│ Research    (5)          │
+└──────────────────────────┘
 ```
 
 ---
@@ -52,10 +63,12 @@ Built with a **decoupled, standalone-testable architecture**: the HTTP client, c
 ├── go.mod
 ├── modules/
 │   └── noteking/
-│       ├── client.go           # HTTP client for /api/v1/notes/:id
+│       ├── client.go           # HTTP client for notes, stats & projects APIs
 │       ├── client_test.go      # Unit tests for API client & error handling
 │       ├── markdown.go         # Markdown-to-tview formatter
 │       ├── markdown_test.go    # Unit tests for formatting & bracket escaping
+│       ├── projects.go         # Projects & Standalone count list formatter
+│       ├── projects_test.go    # Unit tests for projects sorting & alignment
 │       ├── settings.go         # wtfutil YAML config binding (//go:build wtfutil)
 │       ├── settings_helper.go  # Environment/YAML URL resolution
 │       ├── settings_test.go    # Unit tests for config resolution
