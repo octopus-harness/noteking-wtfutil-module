@@ -76,6 +76,8 @@ wtf:
     noteking:
       enabled: true
       noteId: 1
+      # Optional: "note" (default) or "projects"
+      mode: "note"
       # Optional: overrides NOTEKING_REMOTE_URL
       remoteUrl: "http://localhost:8080"
       refreshInterval: 300
@@ -84,6 +86,25 @@ wtf:
         left: 0
         height: 2
         width: 2
+```
+
+To display a list of projects (including `Standalone`) and their note counts, set `mode: "projects"` (no `noteId` required):
+
+```yaml
+wtf:
+  mods:
+    noteking_projects:
+      type: noteking
+      enabled: true
+      title: "Projects"
+      mode: "projects"
+      remoteUrl: "http://localhost:8080"
+      refreshInterval: 300
+      position:
+        top: 0
+        left: 0
+        height: 2
+        width: 1
 ```
 
 ---
