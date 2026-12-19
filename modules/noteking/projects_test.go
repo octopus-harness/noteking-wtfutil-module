@@ -11,7 +11,7 @@ func TestFormatProjects(t *testing.T) {
 	}
 
 	got := FormatProjects(stats, projects)
-	want := "Standalone  [gray](0)[-]\nAI          [green](1)[-]\nNotes       [green](1)[-]\nResearch    [green](5)[-]"
+	want := "Standalone  ([gray]0[white])\nAI          ([green]1[white])\nNotes       ([green]1[white])\nResearch    ([green]5[white])"
 	if got != want {
 		t.Fatalf("FormatProjects() mismatch:\ngot:\n%s\nwant:\n%s", got, want)
 	}
@@ -19,7 +19,7 @@ func TestFormatProjects(t *testing.T) {
 
 func TestFormatProjectsEmptyAndNilStats(t *testing.T) {
 	got := FormatProjects(nil, nil)
-	want := "Standalone  [gray](0)[-]"
+	want := "Standalone  ([gray]0[white])"
 	if got != want {
 		t.Fatalf("FormatProjects(nil, nil) = %q, want %q", got, want)
 	}
@@ -32,7 +32,7 @@ func TestFormatProjectsEscapesBrackets(t *testing.T) {
 	}
 
 	got := FormatProjects(stats, projects)
-	want := "Standalone  [green](2)[-]\n[[]Work]      [green](4)[-]"
+	want := "Standalone  ([green]2[white])\n[[]Work]      ([green]4[white])"
 	if got != want {
 		t.Fatalf("FormatProjects() mismatch:\ngot:\n%s\nwant:\n%s", got, want)
 	}

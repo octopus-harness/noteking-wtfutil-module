@@ -54,7 +54,7 @@ func FormatProjects(stats *Stats, projects []Project) string {
 		if r.count > 0 {
 			color = "green"
 		}
-		fmt.Fprintf(&b, "%s%s  [%s](%d)[-]", escapeTview(r.name), strings.Repeat(" ", pad), color, r.count)
+		fmt.Fprintf(&b, "%s%s  ([%s]%d[white])", escapeTview(r.name), strings.Repeat(" ", pad), color, r.count)
 	}
 	return b.String()
 }
