@@ -50,7 +50,11 @@ func FormatProjects(stats *Stats, projects []Project) string {
 			b.WriteByte('\n')
 		}
 		pad := maxWidth - utf8.RuneCountInString(r.name)
-		fmt.Fprintf(&b, "%s%s  [gray](%d)[-]", escapeTview(r.name), strings.Repeat(" ", pad), r.count)
+		color := "gray"
+		if r.count > 0 {
+			color = "green"
+		}
+		fmt.Fprintf(&b, "%s%s  [%s](%d)[-]", escapeTview(r.name), strings.Repeat(" ", pad), color, r.count)
 	}
 	return b.String()
 }
